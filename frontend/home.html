@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Hub - Home</title>
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>📚 Focus Hub</h1>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="main.html" id="navHub" style="display:none;">Student Hub</a>
+            <a href="login.html" class="login-btn" id="navLogin">Log In</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <span>
+            <h2>Keep Distractors<br>Away</h2>
+            <p>Experience our distraction-free studying environment with interactive learning materials and features.</p>
+            <a href="login.html" class="cta-btn">Get Started</a>
+        </span>
+        <img src="assets/focusedstudy.png" alt="">
+    </section>
+
+    <footer>
+        <p>© 2025 Focus Hub | Made by Isaac</p>
+    </footer>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script>
+      (function () {
+        try {
+          const user = JSON.parse(sessionStorage.getItem('fsh_user') || 'null');
+          if (!user?.email) return;
+          document.getElementById('navLogin').style.display = 'none';
+          document.getElementById('navHub').style.display = '';
+        } catch (e) { /* ignore */ }
+      })();
+    </script>
+</body>
+</html>

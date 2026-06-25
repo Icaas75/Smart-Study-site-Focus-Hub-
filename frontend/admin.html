@@ -1,0 +1,210 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin • Focus Hub</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="adm-body">
+  <div class="adm-layout">
+    <aside class="adm-sidebar">
+      <div class="adm-brand">
+        <ion-icon name="school-outline" aria-hidden="true"></ion-icon>
+        <div>
+          <strong>Focus Hub</strong>
+          <span>Administration</span>
+        </div>
+      </div>
+      <nav class="adm-nav" aria-label="Main">
+        <button type="button" class="adm-nav-btn is-active" data-panel="dashboard">
+          <ion-icon name="grid-outline"></ion-icon>
+          Admin Dashboard
+        </button>
+        <button type="button" class="adm-nav-btn" data-panel="student">
+          <ion-icon name="book-outline"></ion-icon>
+          Student Mode
+        </button>
+        <button type="button" class="adm-nav-btn" data-panel="teacher">
+          <ion-icon name="create-outline"></ion-icon>
+          Teacher Mode
+        </button>
+      </nav>
+      <div class="adm-sidebar-foot">
+        <p id="admUser" class="adm-user"></p>
+        <button type="button" id="admLogout" class="btn ghost sm adm-logout">Logout</button>
+      </div>
+    </aside>
+
+    <main class="adm-main">
+      <!-- Dashboard -->
+      <section id="panel-dashboard" class="adm-panel is-active">
+        <header class="adm-panel-head">
+          <h1>Admin Dashboard</h1>
+        </header>
+        <nav class="adm-subtabs" role="tablist">
+          <button type="button" class="adm-subtab is-active" data-dash="stats">Statistics</button>
+          <button type="button" class="adm-subtab" data-dash="students">Students</button>
+          <button type="button" class="adm-subtab" data-dash="teachers">Teachers</button>
+          <button type="button" class="adm-subtab" data-dash="subadmins" id="tabSubAdmins">Sub-Admins</button>
+        </nav>
+
+        <div id="dash-stats" class="adm-dash-view is-active">
+          <div class="adm-stat-row">
+            <div class="adm-stat-card">
+              <ion-icon name="people-outline"></ion-icon>
+              <div>
+                <span class="adm-stat-label">Total Students</span>
+                <span id="statStudents" class="adm-stat-value">—</span>
+              </div>
+            </div>
+            <div class="adm-stat-card">
+              <ion-icon name="person-outline"></ion-icon>
+              <div>
+                <span class="adm-stat-label">Total Teachers</span>
+                <span id="statTeachers" class="adm-stat-value">—</span>
+              </div>
+            </div>
+          </div>
+          <h2 class="adm-section-title">Average progress by subject</h2>
+          <p class="adm-hint">Across all students with saved progress</p>
+          <div id="subjectStats" class="adm-subject-stats"></div>
+
+          <h2 class="adm-section-title adm-leaderboard-title">Leaderboard</h2>
+          <div class="adm-leaderboard-toolbar">
+            <label for="leaderboardFilter" class="adm-filter-label">Rank by</label>
+            <select id="leaderboardFilter" class="adm-filter-select" aria-label="Leaderboard filter">
+              <option value="total">Total progress</option>
+              <option value="streak">Streak</option>
+            </select>
+          </div>
+          <div id="leaderboardList" class="adm-leaderboard"></div>
+        </div>
+
+        <div id="dash-students" class="adm-dash-view" hidden>
+          <div class="adm-table-toolbar">
+            <h2>Students</h2>
+            <span id="studentsCount" class="adm-badge">0</span>
+          </div>
+          <div class="adm-table-wrap tool-card">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Progress</th>
+                  <th>Study time</th>
+                  <th>Tasks</th>
+                  <th>Joined</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="dash-teachers" class="adm-dash-view" hidden>
+          <div id="teacherInvitePanel" class="adm-invite-card tool-card" hidden>
+            <h2>Invite teacher</h2>
+            <p class="adm-hint">An email is sent with a link to set their password. They can view all subjects but only edit the ones you assign.</p>
+            <form id="teacherInviteForm" class="adm-invite-form">
+              <label>
+                Full name
+                <input type="text" id="inviteName" required placeholder="Jane Smith" />
+              </label>
+              <label>
+                Email
+                <input type="email" id="inviteEmail" required placeholder="teacher@school.com" />
+              </label>
+              <label>
+                Assigned subjects
+                <div class="adm-multiselect" id="inviteSubjectsMultiselect">
+                  <button type="button" class="adm-multiselect-trigger" id="inviteSubjectsTrigger" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="adm-multiselect-label" id="inviteSubjectsLabel">Select subjects…</span>
+                    <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
+                  </button>
+                  <div class="adm-multiselect-dropdown" id="inviteSubjectsDropdown" hidden role="listbox" aria-multiselectable="true"></div>
+                </div>
+              </label>
+              <button type="submit" class="btn sm" id="inviteSubmitBtn">Send invitation</button>
+            </form>
+            <p id="inviteDevLink" class="adm-invite-devlink" hidden></p>
+          </div>
+          <div class="adm-table-toolbar">
+            <h2>Teachers</h2>
+            <span id="teachersCount" class="adm-badge">0</span>
+          </div>
+          <p class="adm-hint">Teachers with “Pending” must open the invitation email and set a password before they can log in.</p>
+          <div class="adm-table-wrap tool-card">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Status</th>
+                  <th>Assigned subjects</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="teachersTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="dash-subadmins" class="adm-dash-view" hidden>
+          <div id="adminInvitePanel" class="adm-invite-card tool-card" hidden>
+            <h2>Invite administrator</h2>
+            <p class="adm-hint">An email is sent with a link to set their password. Sub-admins can use this dashboard but cannot invite teachers or assign admin roles.</p>
+            <form id="adminInviteForm" class="adm-invite-form">
+              <label>
+                Full name
+                <input type="text" id="adminInviteName" required placeholder="Alex Johnson" />
+              </label>
+              <label>
+                Email
+                <input type="email" id="adminInviteEmail" required placeholder="admin@school.com" />
+              </label>
+              <button type="submit" class="btn sm" id="adminInviteSubmitBtn">Send invitation</button>
+            </form>
+            <p id="adminInviteDevLink" class="adm-invite-devlink" hidden></p>
+          </div>
+          <div class="adm-table-toolbar">
+            <h2>Sub-Admins</h2>
+            <span id="subadminsCount" class="adm-badge">0</span>
+          </div>
+          <p class="adm-hint">Sub-admins with “Pending” must open the invitation email and set a password before they can log in.</p>
+          <div class="adm-table-wrap tool-card">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Status</th>
+                  <th>Role</th>
+                  <th>Joined</th>
+                </tr>
+              </thead>
+              <tbody id="subadminsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-student" class="adm-panel adm-embed-panel" hidden>
+        <iframe id="iframeStudent" class="adm-iframe" title="Student Hub" src="about:blank"></iframe>
+      </section>
+
+      <section id="panel-teacher" class="adm-panel adm-embed-panel" hidden>
+        <iframe id="iframeTeacher" class="adm-iframe" title="Teacher Studio" src="about:blank"></iframe>
+      </section>
+    </main>
+  </div>
+
+  <div id="admToast" class="adm-toast" hidden></div>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <script src="javascript/admin.js"></script>
+</body>
+</html>

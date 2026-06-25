@@ -1,0 +1,204 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f8f9fa;
+}
+
+header {
+    height: 15vh;
+background: #007bff;
+    color: white;
+    padding: 6px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header nav a, header nav button {
+    color: white;
+    margin: 0 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+nav a:first-child {
+    text-decoration: none;
+    border-bottom: 2.5px solid white;
+}
+.hero {
+    height: 74vh;
+    text-align: center;
+    background: #ffc107;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero span {
+    width: 450px;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 2vh;
+}
+
+.hero span h2 {
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 2.6rem;
+    color: #333;
+    text-align: justify;
+}
+.hero span p {
+    font-family: Arial, sans-serif;
+    font-size: 1.2rem;
+    color: #555;
+    text-align: justify;
+    max-width: 400px; ;
+}
+.cta-btn, .login-btn {
+    width: 180px;
+    background: #007bff;
+    color: white;
+    padding: 0.7rem 1.2rem;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+}
+.cta-btn{
+    width: 20vw;
+}
+
+.cta-btn:hover, .login-btn:hover {
+    background: #0056b3;
+}
+
+.hero img {
+    height: 57vh;
+    width: 34vw;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+}
+
+footer {
+    width: 100%;
+    height: 11vh;
+    bottom: 0;
+    text-align: center;
+    padding: 1px;
+    background: #343a40;
+    color: white;
+}
+footer p {
+    font-size: 18px;
+    margin-top: 23px;
+}
+
+
+@media (min-width: 320px) and (max-width: 480px) {
+    header {
+        height: 14vh;
+        width: 100%;
+    }
+    header h1 {
+    font-size: 19px;
+    }
+    nav a:first-child {
+    display: none;
+    }
+    .hero {
+        height: 84vh;
+        flex-direction: column-reverse;
+        justify-content: center;
+        margin-bottom: 0;
+    }
+    .hero img{
+        margin: 30px auto 0;
+        height: 30vh;
+        width: 60vw;
+    }
+    .hero span h2 {
+        font-size: 34px;
+        margin: 10px auto 0;
+        text-align: center;
+
+    }
+    .hero span p{
+        font-size: 17px;
+        width: 68%;
+        text-align: center;
+        margin: 0 auto 0;
+    }
+    .hero span a {
+        margin: 15px auto 0;
+        width: fit-content;
+        font-size: 16px;
+        width: 40vw;
+    padding: 10px;
+    }
+    footer{
+        position: unset;
+    }
+    footer p{
+        font-size: 16px;
+    }
+}
+
+@media (min-width: 760px) and (max-width: 1024px) {
+    header {
+        height: 12vh;
+        width: 100%;
+    }
+    header h1 {
+    font-size: 38px;
+    }
+    nav a:first-child {
+    display: none;
+    }
+    .login-btn{
+        font-size: 34px;
+    }
+    .hero {
+        height: 80vh;
+        flex-direction: column-reverse;
+        justify-content: center;
+        margin-bottom: 0;
+    }
+    .hero span {
+        width: 90%;
+    }
+    .hero img{
+        margin: 0 auto 0;
+        height: 35vh;
+        width: 65vw;
+    }
+    .hero span h2 {
+        font-size: 65px;
+        margin: 10px auto 10px;
+        text-align: center;
+    }
+    .hero span p{
+        min-width: 85vw;
+        text-align: center;
+        margin: 0 auto 20px;
+        font-size: 30px;
+    }
+    .cta-btn {
+        margin: 15px auto 0;
+        font-size: 33px;
+        width: 35vw;
+        padding: 18px;
+    }
+    footer{
+        position: unset;
+    }
+    footer p{
+        font-size: 28px;
+    }
+}

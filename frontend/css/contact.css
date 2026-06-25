@@ -1,0 +1,95 @@
+.contact-hero {
+      background: linear-gradient(135deg, var(--gold), var(--maroon));
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .contact-hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+    .contact-hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .contact-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    @media (max-width: 768px) {
+      .contact-content {
+        grid-template-columns: 1fr;
+      }
+    }
+    .contact-section {
+      background: var(--card);
+      padding: 40px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .contact-section h2 {
+      color: var(--blue);
+      margin-bottom: 20px;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+    .contact-form button {
+      background: var(--blue);
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .contact-form button:hover {
+      background: var(--maroon);
+    }
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .contact-item ion-icon {
+      font-size: 25px;
+      color: var(--gold);
+    }
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .social-links a {
+      color: var(--blue);
+      font-size: 24px;
+      text-decoration: none;
+    }
+    .social-links a:hover {
+      color: var(--maroon);
+    }
+
+    .social-links a ion-icon {
+      padding: 6px;
+      border-radius: 50%;
+      font-size: 19px;
+      background-color: black;
+      color: aliceblue;
+    }

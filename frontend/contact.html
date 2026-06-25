@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us • Focus Hub</title>
+  <link rel="stylesheet" href="css/main.css"/>
+  <link rel="stylesheet" href="css/contact.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📚</span>
+      <span class="title">Focus Hub</span>
+    </div>
+    <nav class="subjects">
+      <a href="main.html" style="color: white; text-decoration: none; margin-right: 20px;">Learn</a>
+      <a href="about.html" style="color: white; text-decoration: none; margin-right: 20px;">About</a>
+      <a href="contact.html" style="color: var(--gold); text-decoration: none;">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="contact-hero">
+      <h1>Contact Us</h1>
+      <p>Have questions, feedback, or need support? We'd love to hear from you. Get in touch and let's make learning better together.</p>
+    </section>
+
+    <div class="contact-content">
+      <section class="contact-section">
+        <h2>Send us a Message</h2>
+        <form class="contact-form">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <input type="text" placeholder="Subject" required>
+          <textarea rows="6" placeholder="Your Message" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </section>
+
+      <section class="contact-section">
+        <h2>Get in Touch</h2>
+        <div class="contact-info">
+          <div class="contact-item">
+            <ion-icon name="mail-outline"></ion-icon>
+            <div>
+              <strong>Email</strong><br>
+              support@focusstudyhub.com<br>
+              partnerships@focusstudyhub.com
+            </div>
+          </div>
+          <div class="contact-item">
+            <ion-icon name="location-outline"></ion-icon>
+            <div>
+              <strong>Address</strong><br>
+              123 Learning Street<br>
+              Education City, EC 12345<br>
+              Global
+            </div>
+          </div>
+          <div class="contact-item">
+            <ion-icon name="time-outline"></ion-icon>
+            <div>
+              <strong>Support Hours</strong><br>
+              Monday - Friday: 9:00 AM - 6:00 PM EST<br>
+              Saturday: 10:00 AM - 4:00 PM EST<br>
+              Sunday: Closed
+            </div>
+          </div>
+          <div class="contact-item">
+            <ion-icon name="call-outline"></ion-icon>
+            <div>
+              <strong>Phone</strong><br>
+              +1 (555) 123-4567<br>
+              (For urgent technical issues only)
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 30px; color: var(--blue);">Follow Us</h3>
+        <div class="social-links">
+          <a href="#" title="Facebook"><ion-icon name="logo-facebook"></ion-icon></a>
+          <a href="#" title="Twitter"><ion-icon name="logo-twitter"></ion-icon></a>
+          <a href="#" title="Instagram"><ion-icon name="logo-instagram"></ion-icon></a>
+          <a href="#" title="LinkedIn"><ion-icon name="logo-linkedin"></ion-icon></a>
+          <a href="#" title="YouTube"><ion-icon name="logo-youtube"></ion-icon></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer" style="background: var(--blue); color: white; text-align: center; padding: 20px; margin-top: 40px;">
+    <p>© 2026 Focus Hub | Made by Isaac</p>
+  </footer>
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <script>
+    document.querySelector('.contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you for your message! We\'ll get back to you soon.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>

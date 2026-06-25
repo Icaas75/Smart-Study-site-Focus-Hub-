@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Portal • Focus Hub</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/teacher.css" />
+</head>
+
+<body class="tp-body">
+  <header class="topbar tp-header">
+    <div class="left-brand">
+      <div class="brand">
+        <ion-icon name="school-outline" class="tp-brand-icon" aria-hidden="true"></ion-icon>
+        <div>
+          <span class="title">Teacher Portal</span>
+          <span class="tp-header-tagline">Curriculum Studio</span>
+        </div>
+      </div>
+    </div>
+    <div class="tp-header-actions">
+      <span id="tpUser" class="tp-user"></span>
+      <span id="tpDirty" class="tp-badge" hidden>Unsaved</span>
+      <button type="button" id="tpRefresh" class="btn ghost sm tp-header-btn" title="Reload from database">
+        <ion-icon name="refresh-outline"></ion-icon><span>Reload</span>
+      </button>
+      <button type="button" id="tpPublish" class="btn sm tp-header-btn">
+        <ion-icon name="cloud-upload-outline"></ion-icon><span>Publish</span>
+      </button>
+      <a href="main.html" class="btn ghost sm tp-header-btn">
+        <ion-icon name="open-outline"></ion-icon><span>Student Hub</span>
+      </a>
+      <button type="button" id="tpLogout" class="btn ghost sm tp-header-btn">
+        <ion-icon name="log-out-outline"></ion-icon><span>Logout</span>
+      </button>
+    </div>
+  </header>
+
+  <p id="tpReadOnlyBanner" class="tp-readonly-banner" hidden></p>
+
+  <div class="tp-columns">
+    <aside class="tp-left tool-card">
+      <div class="tp-left-head">
+        <h4>Curriculum</h4>
+        <button type="button" id="tpAddSubject" class="btn sm tp-icon-only" title="Add subject"
+          aria-label="Add subject">
+          <ion-icon name="add-outline"></ion-icon>
+        </button>
+      </div>
+      <div class="tp-add-subject">
+        <input id="tpSubjectInput" type="text" placeholder="New subject…" />
+        <button type="button" id="tpSubjectConfirm" class="btn sm">Add</button>
+      </div>
+      <p id="tpTreeStatus" class="tp-tree-status">Loading subjects from database…</p>
+      <nav id="tpTree" class="tp-tree" aria-label="Subjects and units"></nav>
+    </aside>
+
+    <main class="tp-right">
+      <header class="tp-right-head tool-card">
+        <div class="tp-right-meta">
+          <p id="tpBreadcrumb" class="crumbs">Select a unit from the left</p>
+          <input id="tpUnitTitleInput" type="text" class="tp-unit-title-input" placeholder="Unit title" hidden />
+          <h2 id="tpUnitHeading">Lessons</h2>
+        </div>
+        <button type="button" id="tpAddLesson" class="btn sm" disabled>Add lesson</button>
+      </header>
+
+      <div id="tpLessons" class="tp-lessons"></div>
+      <p id="tpEmpty" class="tp-empty muted">Choose a subject, expand it, and click a unit to view its lessons.</p>
+    </main>
+  </div>
+
+  <div id="tpToast" class="tp-toast" hidden></div>
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <script src="javascript/teacher.js"></script>
+</body>
+
+</html>

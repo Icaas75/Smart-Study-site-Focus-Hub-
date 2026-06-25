@@ -1,0 +1,33 @@
+{
+  "name": "initiative-project",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "backend/server.js",
+  "scripts": {
+    "predev": "npx kill-port 3001 || exit 0",
+    "prestart": "npx kill-port 3001 || exit 0",
+    "dev": "node backend/server.js",
+    "start": "node backend/server.js",
+    "seed": "node scripts/seed-curriculum.mjs",
+    "seed:force": "node scripts/seed-curriculum.mjs --force",
+    "make-teacher": "node scripts/make-teacher.mjs",
+    "make-admin": "node scripts/make-admin.mjs",
+    "migrate-users": "node backend/scripts/migrate-user-roles.mjs",
+    "patch-curriculum": "node scripts/patch-main-curriculum.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@google/generative-ai": "^0.24.1",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.1",
+    "google-auth-library": "^9.15.0",
+    "mongoose": "^7.5.1",
+    "node-fetch": "^2.7.0",
+    "nodemailer": "^8.0.7"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

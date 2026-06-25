@@ -1,0 +1,313 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Hub – Main</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="left-brand">
+      <ion-icon id="menuToggle" class="menu-icon" name="menu-outline"></ion-icon>
+      <div class="brand">
+        <span class="title">Focus Hub</span>
+      </div>
+    </div>
+
+    <nav class="subjects" id="subjectTabs">
+      <!-- dynamically filled -->
+    </nav>
+  </header>
+
+  <aside class="menu-panel" id="menuPanel" aria-hidden="true">
+    <div>
+      <div class="menu-brand">
+        <span class="logo">📚</span>
+        <span class="menu-title">Focus Hub</span>
+      </div>
+
+      <nav class="menu-links">
+        <a href="#" class="menu-item" id="dashboardLink">Dashboard</a>
+        <a href="about.html" class="menu-item">About Us</a>
+        <a href="contact.html" class="menu-item">Contact-US</a>
+      </nav>
+    </div>
+
+    <div class="user-card" id="userCardBtn" style="cursor: pointer;">
+      <div class="user-avatar" id="profileAvatar">YA</div>
+      <div>
+        <div class="user-name" id="profileName">Yisihak Addisu</div>
+        <div class="user-role" id="profileEmail">Free</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="layout">
+    <!-- LEFT: progress + to-do -->
+    <aside class="left" style="gap: 8px;">
+
+      <div class="tool-card todo-card" style="height: 30vh; overflow-y: scroll;">
+        <div class="todo-card-header">
+          <h4 class="todo-card-title">To‑Do List</h4>
+          <button type="button" id="todoCalendarBtn" class="todo-calendar-btn" title="Open calendar" aria-label="Open to-do calendar">
+            <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+          </button>
+        </div>
+        <div id="todoCalendarPanel" class="todo-calendar-panel" hidden>
+          <div class="todo-cal-nav">
+            <button type="button" id="todoCalPrev" class="btn ghost sm" aria-label="Previous month">&lsaquo;</button>
+            <span id="todoCalMonthLabel" class="todo-cal-month-label"></span>
+            <button type="button" id="todoCalNext" class="btn ghost sm" aria-label="Next month">&rsaquo;</button>
+          </div>
+          <div class="todo-cal-weekdays">
+            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+          </div>
+          <div id="todoCalGrid" class="todo-cal-grid" role="grid" aria-label="To-do calendar"></div>
+          <p class="todo-cal-legend">
+            <span class="todo-cal-legend-item"><i class="todo-cal-swatch is-complete"></i> All done</span>
+            <span class="todo-cal-legend-item"><i class="todo-cal-swatch is-incomplete"></i> Incomplete</span>
+          </p>
+        </div>
+        <p id="todoViewingDate" class="todo-viewing-date"></p>
+        <div class="todo-add">
+          <input id="todoInput" type="text" placeholder="Add a task…" />
+          <button id="todoAdd" class="btn sm">Add</button>
+        </div>
+        <ul id="todoList" class="todo-list"></ul>
+        <button id="todoClearDone" class="btn ghost sm" style="margin-top: 5px;">Clear Completed</button>
+      </div>
+      <div class="tool-card" style="overflow-y: scroll;">
+        <div class="tool-row">
+          <button class="pill" data-pane="dictionary">Dictionary</button>
+          <button class="pill" data-pane="calculator">Calculator</button>
+        </div>
+
+        <!-- Dictionary (online) -->
+        <div id="dictionary" class="tool-pane" style="position: relative;"><br>
+          <div style="display: flex; gap: 6px; align-items: center; margin-bottom: 8px;">
+            <input id="dictInput" type="text" placeholder="Type a word e.g. cell" class="dict-search"
+              style="flex: 1; min-width: 0;" />
+            <button class="btn sm" id="dictLookup" style="padding: 9px 10px; white-space: nowrap;">Search</button>
+            <button id="dictHistoryBtn" class="btn-icon" title="Search History" style="font-size: 22px; padding: 6px;">
+              <ion-icon name="time-outline"></ion-icon>
+            </button>
+          </div>
+          <div id="dictResults" class="dict-results"></div>
+
+          <!-- Dictionary History Overlay Panel -->
+          <div id="dictHistoryPanel" class="dict-history-overlay" style="display: none;">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;">
+              <span style="font-weight: 700; font-size: 13px;">Search History</span>
+              <button id="closeDictHistoryBtn" class="btn-close"
+                style="font-size: 20px; width: 22px; height: 22px;">&times;</button>
+            </div>
+            <div id="dictHistoryList"
+              style="display: flex; flex-direction: column; gap: 6px; overflow-y: auto; flex: 1;">
+              <!-- Dynamically populated dictionary search history -->
+            </div>
+            <button id="clearDictHistoryBtn" class="btn ghost sm"
+              style="margin-top: 6px; width: 100%; padding: 6px; font-size: 11px;">Clear History</button>
+          </div>
+        </div>
+
+        <!-- Calculator (scientific) -->
+        <div id="calculator" class="tool-pane" style="display:none;">
+          <div class="calc-grid">
+            <input id="calcDisplay" type="text" placeholder="0" />
+            <p id="calcOut" class="calc-out"></p>
+            <div class="keys">
+              <button data-insert="7">7</button><button data-insert="8">8</button><button
+                data-insert="9">9</button><button data-insert="/">÷</button>
+              <button data-insert="4">4</button><button data-insert="5">5</button><button
+                data-insert="6">6</button><button data-insert="*">×</button>
+              <button data-insert="1">1</button><button data-insert="2">2</button><button
+                data-insert="3">3</button><button data-insert="-">−</button>
+              <button data-insert="0">0</button><button data-insert=".">.</button><button
+                data-action="eval">=</button><button data-insert="+">+</button>
+              <button data-insert="("> ( </button><button data-insert=")"> ) </button><button
+                data-action="clear">C</button><button data-action="back">⌫</button>
+              <button data-insert="sin(">sin</button><button data-insert="cos(">cos</button><button
+                data-insert="tan(">tan</button><button data-insert="sqrt(">√</button>
+              <button data-insert="log10(">log</button><button data-insert="ln(">ln</button><button
+                data-insert="pi">π</button><button data-insert="e">e</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER: lesson/quiz -->
+    <section class="center">
+      <!-- DASHBOARD VIEW -->
+      <section id="dashboardSection" class="dashboard-view" style="display:block;">
+        <div class="dashboard-welcome-banner">
+          <div>
+            <h2>Hello, <span id="dashWelcomeName">Student</span>! <span class="wave-hand">👋</span></h2>
+            <p id="dashMotivationalQuote">"The secret of getting ahead is getting started." — Mark Twain</p>
+          </div>
+          <div class="streak-badge">
+            <span class="streak-emoji">🔥</span>
+            <div>
+              <div class="streak-count" id="dashStreakVal">1</div>
+              <div class="streak-label">Day Streak</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-today-section">
+          <h3 class="dashboard-today-label">Today</h3>
+          <div class="dashboard-stats-grid dashboard-stats-today">
+            <div class="dash-stat-card">
+              <div class="stat-icon">⏱️</div>
+              <div class="stat-info">
+                <div class="stat-value" id="dashTimeStudied">0 mins</div>
+                <div class="stat-label">Study Time Today</div>
+              </div>
+            </div>
+            <div class="dash-stat-card">
+              <div class="stat-icon">📋</div>
+              <div class="stat-info">
+                <div class="stat-value" id="dashPendingTasks">0</div>
+                <div class="stat-label">Pending Tasks</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-stat-card dash-stat-card-wide">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-info">
+            <div class="stat-value" id="dashOverallProgress">0%</div>
+            <div class="stat-label">Overall Progress</div>
+          </div>
+        </div>
+
+        <div class="dashboard-section-title">
+          <h3>My Subject Progress</h3>
+        </div>
+
+        <div class="dashboard-subjects-grid" id="dashSubjectsGrid">
+          <!-- Dynamically filled with subject cards -->
+        </div>
+      </section>
+
+      <div id="subjectProgressTracker" class="subject-progress-container" style="display:none;">
+        <span id="percentageLabel">0%</span>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="overallProgressFill"></div>
+        </div>
+      </div>
+
+      <article id="lesson" class="lesson" style="display:none;">
+        <div class="crumbs">
+          <span id="crumbSubject">—</span> • <span id="crumbUnit">—</span> • <span id="crumbLesson">—</span>
+        </div>
+
+        <h1 id="lessonTitle">Loading…</h1>
+        <p id="lessonText"></p>
+
+        <div class="video">
+          <div class="video-frame">
+            <iframe id="ytFrame" width="560" height="315" src="" title="YouTube video player" frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+            </iframe>
+          </div>
+          <small id="videoCredit"></small>
+        </div>
+
+        <div class="lesson-actions">
+          <button id="prevBtn" class="btn ghost">← Prev</button>
+          <button id="nextBtn" class="btn">Next →</button>
+        </div>
+      </article>
+
+      <!-- QUIZ -->
+      <section id="quizSection" class="quiz" style="display:none;">
+        <h2 id="quizTitle">Unit Quiz</h2>
+        <form id="quizForm"></form>
+        <div class="lesson-actions">
+          <button id="submitQuiz" class="btn">Submit Quiz</button>
+          <button id="retryQuiz" class="btn ghost" style="display:none;">Retry</button>
+        </div>
+        <p id="quizResult" class="muted"></p>
+      </section>
+    </section>
+
+    <!-- RIGHT: tools (Dictionary/Calculator occupy same pane) -->
+    <aside class="right">
+      <div class="tool-card" style="position: relative;">
+        <ion-icon id="toggleArrow" name="arrow-down" class="dwn-arr" onclick="toggleTimerSet()"></ion-icon>
+        <h4 style="margin: 0; font-size: 20px;">Study Timer</h4>
+        <div class="timer">
+          <div class="timer-set">
+            <input id="timerMinutes" type="number" min="1" max="180" value="25" /> <span>min</span>
+            <button id="timerSet" class="btn sm" style="width: 60px;">Set</button>
+          </div>
+          <div class="timer-face" id="timerFace">25:00</div>
+          <div class="timer-buttons">
+            <button id="timerStart" class="btn">Start</button>
+            <button id="timerPause" class="btn ghost">Pause</button>
+            <button id="timerReset" class="btn ghost">Reset</button>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div class="tool-card" id="chatbotCard">
+        <div class="chatbot-header">
+          <h4 style="margin: 0; font-size: 20px;">Study Assistant Chat</h4>
+          <div class="chat-header-actions">
+            <button id="newChatBtn" title="New Chat" class="btn-icon">
+              <ion-icon name="add-circle-outline"></ion-icon>
+            </button>
+            <button id="toggleHistoryBtn" title="Chat History" class="btn-icon">
+              <ion-icon name="time-outline"></ion-icon>
+            </button>
+          </div>
+        </div>
+        <div class="chat-window" id="chatWindow"></div>
+        <div class="chat-input">
+          <input type="text" id="chatMessage" placeholder="Ask me anything…" />
+          <button id="chatSend" class="btn sm">Send</button>
+        </div>
+        <!-- History Overlay Panel -->
+        <div class="chat-history-panel" id="chatHistoryPanel" style="display: none;">
+          <div class="history-header">
+            <h5 style="margin: 0; font-size: 16px;">Chat History</h5>
+            <button id="closeHistoryBtn" class="btn-close">&times;</button>
+          </div>
+          <div class="history-list" id="historyList">
+            <!-- Dynamically populated with previous chat sessions -->
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <!-- Profile Modal Overlay -->
+  <div id="profileModal" class="modal-overlay" style="display: none;">
+    <div class="profile-modal-card">
+      <button id="closeProfileModal" class="modal-close-btn">&times;</button>
+
+      <div class="profile-modal-header">
+        <div id="modalProfileAvatar" class="modal-avatar">ST</div>
+        <h3 id="modalProfileName">Student Name</h3>
+        <p id="modalProfileEmail">email@example.com</p>
+        <span class="status-badge">FocusStudy Student</span>
+      </div>
+
+      <div class="profile-modal-footer">
+        <button id="logoutBtn" class="btn sm danger" style="padding: 10px 20px; font-weight: 600;">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <script src="javascript/main.js"></script>
+</body>
+
+</html>

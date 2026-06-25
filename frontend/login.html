@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login & Signup • Focus Hub</title>
+  <link rel="stylesheet" href="css/login.css"/>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="login-page">
+
+  <header class="site-header">
+    <h1>📚 Focus Hub</h1>
+    <nav><a href="home.html">Home</a></nav>
+  </header>
+
+  <main class="login-section">
+    <div class="login-text">
+      <h2 id="hero-title">Stay Focused</h2>
+      <p id="hero-desc">Login to continue your distraction-free study journey.</p>
+    </div>
+
+    <div class="login-card">
+      <!-- Toggle Header -->
+      <div class="form-toggle">
+        <button id="toggle-login" class="active" onclick="showForm('login')">Login</button>
+        <button id="toggle-signup" onclick="showForm('signup')">Signup</button>
+      </div>
+
+      <h3 id="form-title">Welcome Back</h3>
+
+      <!-- Unified Form -->
+      <form id="authForm">
+        <input type="email" id="email" placeholder="Email Address" required/>
+        <input type="password" id="password" placeholder="Password" required/>
+        
+        <!-- Signup Only Field -->
+        <div id="signup-only" style="display: none;">
+          <input type="text" id="fullname" placeholder="Full Name"/>
+          <input type="password" id="confirm-password" placeholder="Confirm password"/>
+        </div>
+
+        <div id="auth-error" class="form-error" style="display:none;"></div>
+        <a href="#" id="forgot-pw" class="form-link">Forgot password?</a>
+        <button type="submit" class="submit-btn" id="submit-btn">Login</button>
+      </form>
+
+      <div class="or">or</div>
+
+      <!-- Google Sign-In Container -->
+      <div id="googleAuthContainer" style="width: 100%; display: flex; justify-content: center; margin-top: 10px;">
+        <div id="gsiButton"></div>
+      </div>
+
+
+
+      <p class="footer-link" id="switch-prompt">
+        Not a member? <span onclick="showForm('signup')">Signup now</span>
+      </p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Focus Hub | Made by Isaac</p>
+  </footer>
+  <script src="javascript/login.js"></script>
+</body>
+</html>
